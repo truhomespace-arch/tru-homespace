@@ -63,8 +63,6 @@ export default function HeroCarousel() {
     return () => window.clearInterval(timer);
   }, [isPaused]);
 
-  const nextIndex = (activeIndex + 1) % SLIDES.length;
-
   return (
     <section
       aria-label="Featured Interior Design Showcase"
@@ -110,8 +108,8 @@ export default function HeroCarousel() {
           </div>
         </div>
 
-        {/* Right Layered Auto-Scrolling Banner Model */}
-        <div className="relative lg:col-span-7 lg:pl-14">
+        {/* Right Auto-Scrolling Banner Showcase */}
+        <div className="relative lg:col-span-7 lg:pl-6">
           <div className="relative mx-auto max-w-2xl">
             {/* Offset Architectural Frame Lines Behind Main Image */}
             <div
@@ -144,69 +142,36 @@ export default function HeroCarousel() {
                 ))}
               </div>
             </div>
+          </div>
 
-            {/* Overlapping Mini Preview Card with Carousel Indicators */}
-            <div className="relative z-10 mx-auto -mt-12 w-56 rounded-2xl border border-[#E4DDD3] bg-[#FAF8F5] p-5 shadow-xl sm:mx-0 sm:mt-0 sm:absolute sm:-left-14 sm:bottom-6 sm:w-52">
-              <div className="relative mx-auto w-36">
-                {/* Offset Thin Frames Behind Mini Preview */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-2 -right-2 h-full w-full border border-[#8C6239]/60"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2 -left-2 h-full w-full border border-[#C8A27A]"
-                />
-
-                {/* Mini Auto-Scrolling Thumbnail (Shows Upcoming Space) */}
-                <div className="relative aspect-square w-full overflow-hidden bg-[#F1ECE4]">
-                  <div
-                    className="flex h-full transition-transform duration-700 ease-out"
-                    style={{ transform: `translateX(-${nextIndex * 100}%)` }}
-                  >
-                    {SLIDES.map((slide) => (
-                      <div key={slide.id} className="h-full w-full shrink-0">
-                        <img
-                          src={slide.image}
-                          alt={slide.alt}
-                          className="h-full w-full object-cover object-center"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Slide Progress Dots Inside Card */}
-              <div
-                className="mt-5 flex items-center justify-center gap-2"
-                role="tablist"
-                aria-label="Banner slide selector"
-              >
-                {SLIDES.map((slide, index) => {
-                  const active = index === activeIndex;
-                  return (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      aria-label={`Show slide ${index + 1}`}
-                      onClick={() => setActiveIndex(index)}
-                      className="py-1 focus:outline-none"
-                    >
-                      <span
-                        className={`block h-1.5 rounded-full transition-all duration-300 ${
-                          active
-                            ? "w-6 bg-[#8C6239]"
-                            : "w-1.5 bg-[#C8A27A]/60 hover:bg-[#8C6239]/80"
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* Slide Progress Dots Below Banner */}
+          <div
+            className="mt-7 flex items-center justify-center gap-2"
+            role="tablist"
+            aria-label="Banner slide selector"
+          >
+            {SLIDES.map((slide, index) => {
+              const active = index === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Show slide ${index + 1}`}
+                  onClick={() => setActiveIndex(index)}
+                  className="py-1 focus:outline-none"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      active
+                        ? "w-6 bg-[#8C6239]"
+                        : "w-1.5 bg-[#C8A27A]/60 hover:bg-[#8C6239]/80"
+                    }`}
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
