@@ -66,13 +66,13 @@ export default function HeroCarousel() {
   return (
     <section
       aria-label="Featured Interior Design Showcase"
-      className="border-b border-[#E4DDD3] bg-[#F1ECE4] py-14 lg:py-20"
+      className="overflow-hidden border-b border-[#E4DDD3] bg-[#F1ECE4] py-12 sm:py-14 lg:py-20"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
         {/* Left Content Column */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <h1 className="font-serif-display text-4xl font-semibold leading-[1.08] tracking-tight text-[#1F1D1A] sm:text-5xl lg:text-[3.4rem]">
             Interiors crafted for everyday living
             <span className="text-[#8C6239]">.</span>
@@ -109,16 +109,16 @@ export default function HeroCarousel() {
         </div>
 
         {/* Right Auto-Scrolling Banner Showcase */}
-        <div className="relative lg:col-span-7 lg:pl-6">
-          <div className="relative mx-auto max-w-2xl">
+        <div className="relative min-w-0 lg:col-span-7 lg:pl-6">
+          <div className="relative mx-auto max-w-2xl p-2.5 sm:p-0">
             {/* Offset Architectural Frame Lines Behind Main Image */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-4 -right-4 h-[90%] w-[88%] rounded-2xl border border-[#8C6239]/55"
+              className="pointer-events-none absolute top-0 right-0 h-[90%] w-[88%] rounded-2xl border border-[#8C6239]/55 sm:-top-4 sm:-right-4"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-4 -left-4 h-[88%] w-[86%] rounded-2xl border border-[#C8A27A]"
+              className="pointer-events-none absolute bottom-0 left-0 h-[88%] w-[86%] rounded-2xl border border-[#C8A27A] sm:-bottom-4 sm:-left-4"
             />
 
             {/* Main Auto-Scrolling Photo Frame */}

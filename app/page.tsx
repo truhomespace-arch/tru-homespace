@@ -59,11 +59,11 @@ export default function HomePage() {
       <HeroCarousel />
 
       {/* About Tru HomeSpace Section */}
-      <section className="border-b border-[#E4DDD3] bg-[#FAF8F5] py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
+      <section className="overflow-hidden border-b border-[#E4DDD3] bg-[#FAF8F5] py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
           {/* Left Framed Image */}
-          <div className="lg:col-span-6">
-            <div className="relative pb-4 pl-4">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="relative pb-3 pl-3 sm:pb-4 sm:pl-4">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-0 left-0 h-[92%] w-[94%] rounded-2xl border border-[#8C6239]/75"
@@ -79,7 +79,7 @@ export default function HomePage() {
           </div>
 
           {/* Right Studio Story & Stats */}
-          <div className="space-y-6 lg:col-span-6">
+          <div className="min-w-0 space-y-6 lg:col-span-6">
             <h2 className="font-serif-display text-2xl font-semibold tracking-tight text-[#8C6239]">
               About Tru HomeSpace
             </h2>

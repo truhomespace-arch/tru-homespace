@@ -81,7 +81,7 @@ export default function HomeServicesSection() {
           }
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.12 }
     );
 
     observer.observe(node);
@@ -94,9 +94,9 @@ export default function HomeServicesSection() {
   return (
     <section
       ref={sectionRef}
-      className="border-b border-[#E4DDD3] bg-[#F1ECE4] py-20 lg:py-24"
+      className="overflow-hidden border-b border-[#E4DDD3] bg-[#F1ECE4] py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Step 1: Header Row Appears First */}
         <div
           className={`flex flex-col justify-between gap-6 transition-all duration-700 ease-out md:flex-row md:items-end ${
@@ -105,7 +105,7 @@ export default function HomeServicesSection() {
               : "translate-y-6 opacity-0"
           }`}
         >
-          <div>
+          <div className="min-w-0">
             <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6239]">
               Our Services
             </span>
@@ -126,10 +126,10 @@ export default function HomeServicesSection() {
         </div>
 
         {/* Service Selector Pills + Featured Showcase Card */}
-        <div className="mt-12 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-10 grid items-center gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
           {/* Step 3: Left Vertical Pill Buttons Appear One By One */}
           <div
-            className="flex flex-col gap-3.5 lg:col-span-4"
+            className="flex min-w-0 flex-col gap-3 sm:gap-3.5 lg:col-span-4"
             role="tablist"
             aria-label="Our interior design services"
           >
@@ -141,10 +141,10 @@ export default function HomeServicesSection() {
                   style={{
                     transitionDelay: isVisible ? `${580 + index * 150}ms` : "0ms",
                   }}
-                  className={`transition-all duration-500 ease-out ${
+                  className={`w-full transition-all duration-500 ease-out ${
                     isVisible
                       ? "translate-x-0 translate-y-0 opacity-100"
-                      : "-translate-x-4 translate-y-2 opacity-0"
+                      : "translate-y-3 opacity-0 lg:-translate-x-4 lg:translate-y-2"
                   }`}
                 >
                   <button
@@ -152,7 +152,7 @@ export default function HomeServicesSection() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveId(service.id)}
-                    className={`w-full rounded-full px-6 py-4 text-center text-sm font-semibold tracking-wide transition-all duration-200 focus:outline-none ${
+                    className={`w-full rounded-full px-5 py-3.5 text-center text-sm font-semibold tracking-wide transition-all duration-200 focus:outline-none sm:px-6 sm:py-4 ${
                       active
                         ? "bg-[#8C6239] text-[#FAF8F5] shadow-[0_4px_0_0_#1F1D1A]"
                         : "border border-[#D9CEBE] bg-[#FAF8F5] text-[#1F1D1A] hover:border-[#8C6239] hover:bg-[#E7DDD0]"
@@ -168,13 +168,13 @@ export default function HomeServicesSection() {
           {/* Step 2: Right Rounded Showcase Image Appears Second */}
           <div
             style={{ transitionDelay: isVisible ? "300ms" : "0ms" }}
-            className={`transition-all duration-700 ease-out lg:col-span-8 ${
+            className={`min-w-0 transition-all duration-700 ease-out lg:col-span-8 ${
               isVisible
                 ? "translate-y-0 scale-100 opacity-100"
                 : "translate-y-6 scale-[0.98] opacity-0"
             }`}
           >
-            <div className="relative aspect-[16/9] min-h-[300px] overflow-hidden rounded-2xl border border-[#E4DDD3] bg-[#1F1D1A] shadow-lg">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E4DDD3] bg-[#1F1D1A] shadow-lg sm:aspect-[16/9]">
               <img
                 key={activeService.id}
                 src={activeService.image}
@@ -184,15 +184,15 @@ export default function HomeServicesSection() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#1F1D1A]/25 via-transparent to-transparent" />
 
               {/* Floating Specialist Pill */}
-              <div className="absolute top-5 left-5 flex items-center gap-3 rounded-full bg-[#8C6239]/95 py-2 pr-5 pl-2 text-[#FAF8F5] shadow-md backdrop-blur-sm">
-                <span className="font-serif-display flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF8F5] text-sm font-bold text-[#8C6239]">
+              <div className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2.5 rounded-full bg-[#8C6239]/95 py-1.5 pr-4 pl-1.5 text-[#FAF8F5] shadow-md backdrop-blur-sm sm:top-5 sm:left-5 sm:gap-3 sm:py-2 sm:pr-5 sm:pl-2">
+                <span className="font-serif-display flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FAF8F5] text-xs font-bold text-[#8C6239] sm:h-10 sm:w-10 sm:text-sm">
                   {activeService.leadInitials}
                 </span>
-                <div className="leading-tight">
-                  <p className="text-sm font-semibold text-[#FAF8F5]">
+                <div className="min-w-0 leading-tight">
+                  <p className="truncate text-xs font-semibold text-[#FAF8F5] sm:text-sm">
                     {activeService.leadName}
                   </p>
-                  <p className="text-xs text-[#F1ECE4]/90">
+                  <p className="truncate text-[11px] text-[#F1ECE4]/90 sm:text-xs">
                     {activeService.leadRole}
                   </p>
                 </div>
