@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingActions from "@/components/FloatingActions";
 
 export const metadata: Metadata = {
   title: {
@@ -19,10 +20,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col overflow-x-hidden bg-[#FAF8F5] text-[#1F1D1A]">
+      <body className="flex min-h-screen flex-col overflow-x-clip bg-[#FAF8F5] text-[#1F1D1A]">
         <Navbar />
-        <main className="flex-1 overflow-x-hidden">{children}</main>
+        <main className="flex-1 overflow-x-clip">{children}</main>
         <Footer />
+        <FloatingActions />
       </body>
     </html>
   );

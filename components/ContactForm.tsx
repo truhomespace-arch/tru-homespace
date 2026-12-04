@@ -1,18 +1,49 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+
+const WHATSAPP_NUMBER = "919666990933";
 
 const PROJECT_TYPES = [
-  "Full-Home Interior Design",
-  "Kitchen & Bath Remodel",
-  "Custom Millwork & Built-Ins",
-  "Furniture & Styling Curation",
-  "Single-Room Consultation",
+  "Interior Design",
+  "Modular Furniture",
+  "Wall & Ceiling",
+  "Architectural Services",
+  "Full-Home Turnkey Project",
 ];
+
+function buildWhatsAppUrl({
+  name,
+  email,
+  phone,
+  projectType,
+  message,
+}: {
+  name: string;
+  email: string;
+  phone: string;
+  projectType: string;
+  message: string;
+}) {
+  const lines = [
+    "New Inquiry from Tru HomeSpace Website",
+    "",
+    `Name: ${name.trim()}`,
+    `Email: ${email.trim()}`,
+    `Phone: ${phone.trim() || "Not provided"}`,
+    `Service Interest: ${projectType}`,
+    `Project Details: ${message.trim()}`,
+  ];
+
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    lines.join("\n")
+  )}`;
+}
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -21,7 +52,10 @@ export default function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const url = buildWhatsAppUrl({ name, email, phone, projectType, message });
+    setWhatsappUrl(url);
     setSubmitted(true);
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   if (submitted) {
@@ -34,25 +68,38 @@ export default function ContactForm() {
           Thank you, {name || "friend"}.
         </h3>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#5C554C]">
-          We&apos;ve received your inquiry for{" "}
-          <span className="font-medium text-[#1F1D1A]">{projectType}</span>. A
-          senior Tru HomeSpace designer will reach out to{" "}
-          <span className="font-medium text-[#1F1D1A]">{email}</span> within one
-          business day to schedule your consultation.
+          Your inquiry for{" "}
+          <span className="font-medium text-[#1F1D1A]">{projectType}</span> has
+          been prepared for WhatsApp notification to{" "}
+          <span className="font-medium text-[#1F1D1A]">+91 96669 90933</span>.
+          If WhatsApp did not open automatically, click below to send it now.
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setName("");
-            setEmail("");
-            setPhone("");
-            setMessage("");
-          }}
-          className="mt-7 rounded-full border border-[#1F1D1A] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1F1D1A] transition-colors hover:bg-[#1F1D1A] hover:text-[#FAF8F5]"
-        >
-          Send Another Inquiry
-        </button>
+
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#1EBE5D]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Send on WhatsApp
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setWhatsappUrl("");
+              setName("");
+              setEmail("");
+              setPhone("");
+              setMessage("");
+            }}
+            className="rounded-full border border-[#1F1D1A] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1F1D1A] transition-colors hover:bg-[#1F1D1A] hover:text-[#FAF8F5]"
+          >
+            Send Another Inquiry
+          </button>
+        </div>
       </div>
     );
   }
@@ -67,7 +114,8 @@ export default function ContactForm() {
           Request a Design Consultation
         </h2>
         <p className="mt-1.5 text-sm text-[#5C554C]">
-          Tell us about your residence, timeline, and design goals.
+          Tell us about your residence, timeline, and design goals — submitting
+          forwards your inquiry directly to our WhatsApp (+91 96669 90933).
         </p>
       </div>
 
@@ -85,7 +133,7 @@ export default function ContactForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Alex Morgan"
+            placeholder="Rohan Sharma"
             className="mt-2 w-full rounded-xl border border-[#E4DDD3] bg-white px-4 py-3 text-sm text-[#1F1D1A] placeholder:text-[#9E968B] focus:border-[#8C6239] focus:outline-none"
           />
         </div>
@@ -103,7 +151,7 @@ export default function ContactForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="alex@example.com"
+            placeholder="rohan@example.com"
             className="mt-2 w-full rounded-xl border border-[#E4DDD3] bg-white px-4 py-3 text-sm text-[#1F1D1A] placeholder:text-[#9E968B] focus:border-[#8C6239] focus:outline-none"
           />
         </div>
@@ -122,7 +170,7 @@ export default function ContactForm() {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+1 (555) 012-3456"
+            placeholder="+91 98765 43210"
             className="mt-2 w-full rounded-xl border border-[#E4DDD3] bg-white px-4 py-3 text-sm text-[#1F1D1A] placeholder:text-[#9E968B] focus:border-[#8C6239] focus:outline-none"
           />
         </div>

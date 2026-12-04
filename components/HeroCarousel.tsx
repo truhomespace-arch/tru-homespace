@@ -90,7 +90,7 @@ export default function HeroCarousel() {
             }`}
           >
             <Link
-              href="/services"
+              href="/explore"
               tabIndex={showButtons ? 0 : -1}
               className="inline-flex items-center gap-2 rounded-full bg-[#1F1D1A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF8F5] transition-colors hover:bg-[#8C6239]"
             >

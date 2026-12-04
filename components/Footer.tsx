@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -139,6 +139,17 @@ export default function Footer() {
                   className="transition-colors hover:text-white"
                 >
                   truhomespace@gmail.com
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Instagram className="h-4 w-4 shrink-0 text-[#C8A27A]" />
+                <a
+                  href="https://www.instagram.com/truhomespace"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  @truhomespace
                 </a>
               </li>
             </ul>
