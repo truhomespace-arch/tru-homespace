@@ -5,9 +5,12 @@ import {
   Clock,
   Compass,
   Layers,
+  Palette,
   PhoneCall,
-  ShieldCheck,
+  PlugZap,
+  Ruler,
   Sparkles,
+  Sun,
   Users,
 } from "lucide-react";
 
@@ -38,42 +41,87 @@ const WORK_PROCESS = [
   },
 ];
 
+const STUDIO_MOMENTS = [
+  {
+    title: "Client Discussions",
+    tag: "Collaborative Planning",
+    image: "/images/about-client-discussion.jpg",
+    alt: "Tru HomeSpace designer discussing floor plans and 3D interior concepts with homeowners",
+    description:
+      "One-on-one consultations to align on your lifestyle, room priorities, storage requirements, and budget.",
+  },
+  {
+    title: "Colour & Finish Selection",
+    tag: "Material Guidance",
+    image: "/images/about-colour-selection.jpg",
+    alt: "Designer guiding clients through paint shade fan decks, wood veneers, brass handles, and handloom swatches",
+    description:
+      "Hands-on suggestions comparing paint shades, Burma teak veneers, laminates, and handloom fabrics in natural light.",
+  },
+  {
+    title: "Taking Home Measurements",
+    tag: "Precision On-Site",
+    image: "/images/about-measurements.jpg",
+    alt: "Interior architect taking precise laser and tape measurements inside a sunlit Indian apartment",
+    description:
+      "Accurate on-site laser and tape measurements—including ergonomic heights tailored to your family—before fabrication.",
+  },
+];
+
 const WHY_CHOOSE_US = [
   {
     icon: Sparkles,
     title: "End-to-End Turnkey Execution",
     description:
-      "From 3D concept visualization and civil modifications to custom carpentry, lighting, and final styling, we manage every stage under one roof.",
+      "From 3D visualization and precise execution to custom carpentry and final styling, we manage every stage under one roof.",
   },
   {
     icon: Compass,
-    title: "Vastu & Spatial Harmony",
+    title: "Space Planning & Vastu Harmony",
     description:
-      "Layouts thoughtfully planned around natural daylight, cross-ventilation, and Vastu principles without compromising contemporary aesthetics.",
+      "Thoughtful space planning aligned with Vastu rules, natural daylight, and cross-ventilation without compromising aesthetics.",
+  },
+  {
+    icon: Ruler,
+    title: "Custom Sizes & Client-Height Sizing",
+    description:
+      "Beds made in customised sizes to fit your room and ergonomic heights—such as kitchen platforms—measured to the client's height.",
+  },
+  {
+    icon: Palette,
+    title: "Themes, Colours & Matching Decor",
+    description:
+      "Theme-based interiors (kids, sports, car, study, modern, or traditional) with balanced colour combinations and matching home decor.",
+  },
+  {
+    icon: Sun,
+    title: "Sacred Pooja Units",
+    description:
+      "Standard Pooja unit structures thoughtfully proportioned and crafted to bring warmth and positive energy into your home.",
+  },
+  {
+    icon: PlugZap,
+    title: "Planned Electrical & Lighting Points",
+    description:
+      "Electrical switchboards, appliance sockets, and lighting points mapped precisely around your furniture and daily routines.",
   },
   {
     icon: Layers,
-    title: "Authentic Materials & Craft",
+    title: "Modular, Manual & CNC Craft",
     description:
-      "Moisture-resistant BWP plywood, seasoned Burma teak, natural marble, and branded hardware engineered to perform in Indian climates.",
+      "Interiors crafted across both modular and manual carpentry segments using BWP ply, Burma teak, and intricate custom CNC designs.",
   },
   {
     icon: Clock,
-    title: "Transparent Costs & Timelines",
+    title: "Transparency & On-Time Delivery",
     description:
-      "Clear itemized quotes with zero hidden surprises and milestone-tracked site schedules so you move in on time.",
+      "Clear itemized quotes with complete transparency, disciplined site schedules, and punctual handover.",
   },
   {
     icon: Users,
-    title: "Dedicated Design Team",
+    title: "Professional Designers & 10-Yr Support",
     description:
-      "Direct collaboration with senior interior architects, 3D visualizers, and site supervisors from initial brief to handover.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "10-Year Craft Assurance",
-    description:
-      "Long-term service warranty across modular kitchens, wardrobes, and custom millwork for complete peace of mind.",
+      "Dedicated professional designers from concept to completion, backed by our 10-year craft assurance on modular and custom work.",
   },
 ];
 
@@ -204,6 +252,49 @@ export default function AboutPage() {
                   {step.description}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Studio In Action — Client Discussions, Colour Selection & Measurements */}
+      <section className="border-b border-[#E4DDD3] bg-[#FAF8F5] py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="max-w-2xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6239]">
+              How We Collaborate
+            </span>
+            <h2 className="font-serif-display mt-3 text-3xl font-semibold leading-tight text-[#1F1D1A] sm:text-4xl">
+              From personal discussions to on-site precision
+              <span className="text-[#8C6239]">.</span>
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-8 md:grid-cols-3">
+            {STUDIO_MOMENTS.map((moment) => (
+              <article
+                key={moment.title}
+                className="group overflow-hidden rounded-2xl border border-[#E4DDD3] bg-[#F1ECE4]/45 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#F1ECE4]">
+                  <img
+                    src={moment.image}
+                    alt={moment.alt}
+                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-7">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8C6239]">
+                    {moment.tag}
+                  </span>
+                  <h3 className="font-serif-display mt-2 text-2xl font-medium text-[#1F1D1A]">
+                    {moment.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5C554C]">
+                    {moment.description}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
         </div>

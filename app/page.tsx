@@ -1,5 +1,23 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Compass, Layers, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BedDouble,
+  CheckCircle2,
+  Clock,
+  Compass,
+  Grid,
+  Layers,
+  LayoutGrid,
+  Palette,
+  PlugZap,
+  Ruler,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  UserCheck,
+  Wand2,
+} from "lucide-react";
 import HeroCarousel from "@/components/HeroCarousel";
 import HomeServicesSection from "@/components/HomeServicesSection";
 
@@ -34,21 +52,85 @@ const SIGNATURE_SPACES = [
   },
 ];
 
-const PILLARS = [
+const WE_DO_POINTS = [
+  {
+    icon: Sparkles,
+    title: "Element-Matched Home Decor",
+    description: "We suggest home decors that match your home elements.",
+  },
+  {
+    icon: BedDouble,
+    title: "Customised Bed Sizes",
+    description: "We make beds in customised sizes to fit in your room.",
+  },
+  {
+    icon: LayoutGrid,
+    title: "Thoughtful Space Planning",
+    description: "We do smart space planning for effortless flow and utility.",
+  },
   {
     icon: Compass,
-    title: "Architectural Flow",
-    body: "Every project begins with spatial proportion, sightlines, and how natural daylight moves across your home from dawn to dusk.",
+    title: "Vastu-Aligned Layouts",
+    description: "We follow Vastu rules across rooms, entries, and zoning.",
+  },
+  {
+    icon: Wand2,
+    title: "Theme-Based Interiors",
+    description:
+      "Children's bedroom, sports, car-based, study-based, modern, traditional, or mixed themes.",
+  },
+  {
+    icon: PlugZap,
+    title: "Planned Electrical Points",
+    description: "We suggest electrical points as per your home design.",
+  },
+  {
+    icon: Ruler,
+    title: "Client-Height Ergonomics",
+    description:
+      "We prefer measurements based on the client's height (e.g., kitchen platform height).",
+  },
+  {
+    icon: Sun,
+    title: "Sacred Pooja Units",
+    description:
+      "We follow standard structures for Pooja units that bring positive energy into the home.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Complete Transparency",
+    description: "We maintain clear transparency in materials, scope, and pricing.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Precise Execution",
+    description: "Accurate detailing and disciplined on-site craftsmanship.",
+  },
+  {
+    icon: UserCheck,
+    title: "Professional Designers",
+    description: "A professional designer will design your home interiors.",
+  },
+  {
+    icon: Palette,
+    title: "Curated Colour Palettes",
+    description: "We choose perfect colour combinations for every space.",
+  },
+  {
+    icon: Clock,
+    title: "On-Time Delivery",
+    description: "Committed project timelines with dependable handover.",
   },
   {
     icon: Layers,
-    title: "Honest Materiality",
-    body: "We specify enduring natural finishes—honed travertine, smoked oak, limewash plaster, and unlacquered brass that age gracefully.",
+    title: "Modular & Manual Craft",
+    description:
+      "We do home interiors in both segments—modular as well as manual.",
   },
   {
-    icon: Sparkles,
-    title: "Turnkey Execution",
-    body: "From concept boards and 3D modeling to custom millwork fabrication and final styling, our studio manages every milestone.",
+    icon: Grid,
+    title: "Custom CNC Designs",
+    description: "Intricate CNC designs for jali partitions, doors, and walls.",
   },
 ];
 
@@ -187,36 +269,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Studio Pillars */}
+      {/* Why Tru HomeSpace — We Do Section */}
       <section className="border-t border-[#E4DDD3] bg-[#F1ECE4] py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="max-w-xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6239]">
-              Why Tru HomeSpace
-            </span>
-            <h2 className="font-serif-display mt-3 text-3xl font-medium text-[#1F1D1A] sm:text-4xl">
-              Crafted with architectural precision and personal warmth.
-            </h2>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8C6239]">
+                Why Tru HomeSpace
+              </span>
+              <h2 className="font-serif-display mt-3 text-3xl font-medium text-[#1F1D1A] sm:text-4xl">
+                What We Do for Your Home<span className="text-[#8C6239]">.</span>
+              </h2>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-[#1F1D1A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F5] transition-colors hover:bg-[#8C6239] md:self-auto"
+            >
+              Discuss Your Home
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {WE_DO_POINTS.map((item) => {
+              const Icon = item.icon;
               return (
-                <div
-                  key={pillar.title}
-                  className="rounded-2xl border border-[#E4DDD3] bg-[#FAF8F5] p-8"
+                <article
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl border border-[#E4DDD3] bg-[#FAF8F5] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8C6239]/55 hover:shadow-lg"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1F1D1A] text-[#FAF8F5]">
-                    <Icon className="h-5 w-5" />
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F1ECE4] text-[#8C6239] transition-colors duration-300 group-hover:bg-[#1F1D1A] group-hover:text-[#C8A27A]">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-serif-display text-xl font-medium text-[#1F1D1A]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#5C554C]">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="font-serif-display mt-6 text-2xl font-medium text-[#1F1D1A]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5C554C]">
-                    {pillar.body}
-                  </p>
-                </div>
+                </article>
               );
             })}
           </div>
