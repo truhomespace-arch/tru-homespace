@@ -24,6 +24,7 @@
     background-color: var(--bg-alabaster);
     color: var(--ink-espresso);
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1,
@@ -32,4 +33,141 @@
   .font-serif-display {
     font-family: var(--font-serif);
   }
+}
+
+/* Dark Theme Overrides (toggled via html.dark) */
+html.dark {
+  color-scheme: dark;
+  --bg-alabaster: #141210;
+  --bg-stone: #1c1916;
+  --ink-espresso: #f4efe8;
+  --ink-muted: #c2b8ac;
+  --accent-oak: #d2a97e;
+  --border-warm: #322c26;
+}
+
+html.dark .bg-\[\#FAF8F5\] {
+  background-color: #141210 !important;
+}
+
+html.dark .bg-\[\#FAF8F5\]\/95 {
+  background-color: rgba(20, 18, 16, 0.95) !important;
+}
+
+html.dark .bg-\[\#F1ECE4\] {
+  background-color: #1c1916 !important;
+}
+
+html.dark .bg-\[\#F1ECE4\]\/40 {
+  background-color: rgba(28, 25, 22, 0.72) !important;
+}
+
+html.dark .bg-\[\#F1ECE4\]\/45 {
+  background-color: rgba(28, 25, 22, 0.78) !important;
+}
+
+html.dark .bg-\[\#F1ECE4\]\/55 {
+  background-color: rgba(28, 25, 22, 0.85) !important;
+}
+
+html.dark .bg-\[\#F1ECE4\]\/60 {
+  background-color: rgba(28, 25, 22, 0.88) !important;
+}
+
+html.dark .hover\:bg-\[\#F1ECE4\]:hover {
+  background-color: #26221e !important;
+}
+
+html.dark .hover\:bg-\[\#F1ECE4\]\/60:hover {
+  background-color: rgba(38, 34, 30, 0.8) !important;
+}
+
+html.dark .hover\:bg-\[\#FAF8F5\]:hover {
+  background-color: #221e1a !important;
+}
+
+html.dark .hover\:bg-\[\#E7DDD0\]:hover {
+  background-color: #2b2621 !important;
+}
+
+html.dark input.bg-white,
+html.dark select.bg-white,
+html.dark textarea.bg-white,
+html.dark div.bg-white {
+  background-color: #221e1a !important;
+  color: #f4efe8 !important;
+}
+
+html.dark .border-\[\#E4DDD3\],
+html.dark .border-\[\#D9CEBE\] {
+  border-color: #322c26 !important;
+}
+
+html.dark .border-\[\#FAF8F5\] {
+  border-color: #141210 !important;
+}
+
+html.dark .border-\[\#1F1D1A\] {
+  border-color: #c8a27a !important;
+}
+
+html.dark .text-\[\#1F1D1A\] {
+  color: #f4efe8 !important;
+}
+
+html.dark .text-\[\#5C554C\] {
+  color: #c2b8ac !important;
+}
+
+html.dark .text-\[\#8C6239\] {
+  color: #d2a97e !important;
+}
+
+html.dark .hover\:text-\[\#1F1D1A\]:hover {
+  color: #ffffff !important;
+}
+
+html.dark .hover\:text-\[\#8C6239\]:hover {
+  color: #e3be96 !important;
+}
+
+/* Keep dark sections rich obsidian in dark mode */
+html.dark footer.bg-\[\#1F1D1A\],
+html.dark section.bg-\[\#1F1D1A\],
+html.dark div.bg-\[\#1F1D1A\].relative {
+  background-color: #0e0c0b !important;
+}
+
+/* Dark mode CTA pill buttons */
+html.dark a.bg-\[\#1F1D1A\],
+html.dark button.bg-\[\#1F1D1A\] {
+  background-color: #c8a27a !important;
+  color: #141210 !important;
+}
+
+html.dark a.bg-\[\#1F1D1A\]:hover,
+html.dark button.bg-\[\#1F1D1A\]:hover {
+  background-color: #d9b690 !important;
+}
+
+/* Dark mode icon badges */
+html.dark div.bg-\[\#1F1D1A\],
+html.dark span.bg-\[\#1F1D1A\] {
+  background-color: #29241f !important;
+}
+
+/* Ensure SVG text inside circular stamp badge adapts in dark mode */
+html.dark svg text[fill="#1F1D1A"] {
+  fill: #f4efe8 !important;
+}
+
+/* Keep overlaid hero/banner white text legible */
+html.dark .text-\[\#FAF8F5\] {
+  color: #faf8f5 !important;
+}
+
+html.dark a.bg-\[\#1F1D1A\] .text-\[\#FAF8F5\],
+html.dark a.bg-\[\#1F1D1A\],
+html.dark button.bg-\[\#1F1D1A\] {
+  color: #141210 !important;
 }

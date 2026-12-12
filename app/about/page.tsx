@@ -71,54 +71,72 @@ const STUDIO_MOMENTS = [
 const WHY_CHOOSE_US = [
   {
     icon: Sparkles,
+    image: "/images/int_hom1.jpg",
+    alt: "Turnkey open-plan Indian living, dining, and kitchen interior by Tru HomeSpace",
     title: "End-to-End Turnkey Execution",
     description:
       "From 3D visualization and precise execution to custom carpentry and final styling, we manage every stage under one roof.",
   },
   {
     icon: Compass,
+    image: "/images/int_des2.jpg",
+    alt: "Vastu-aligned spatial flow with backlit archway and modular kitchen",
     title: "Space Planning & Vastu Harmony",
     description:
       "Thoughtful space planning aligned with Vastu rules, natural daylight, and cross-ventilation without compromising aesthetics.",
   },
   {
     icon: Ruler,
+    image: "/images/int_des4.jpg",
+    alt: "Ergonomic Indian modular kitchen platform sized for client comfort",
     title: "Custom Sizes & Client-Height Sizing",
     description:
       "Beds made in customised sizes to fit your room and ergonomic heights—such as kitchen platforms—measured to the client's height.",
   },
   {
     icon: Palette,
+    image: "/images/why-theme-bedroom.jpg",
+    alt: "Theme-based children's and study bedroom with custom storage and colour accents",
     title: "Themes, Colours & Matching Decor",
     description:
       "Theme-based interiors (kids, sports, car, study, modern, or traditional) with balanced colour combinations and matching home decor.",
   },
   {
     icon: Sun,
+    image: "/images/why-pooja-unit.jpg",
+    alt: "Carved Burma teak and backlit marble Pooja unit mandir niche",
     title: "Sacred Pooja Units",
     description:
       "Standard Pooja unit structures thoughtfully proportioned and crafted to bring warmth and positive energy into your home.",
   },
   {
     icon: PlugZap,
+    image: "/images/int_Des3.jpg",
+    alt: "Layered pendant, under-cabinet, and ambient lighting with planned electrical points",
     title: "Planned Electrical & Lighting Points",
     description:
       "Electrical switchboards, appliance sockets, and lighting points mapped precisely around your furniture and daily routines.",
   },
   {
     icon: Layers,
+    image: "/images/why-cnc-craft.jpg",
+    alt: "Custom geometric CNC jali wooden partition and modular carpentry",
     title: "Modular, Manual & CNC Craft",
     description:
       "Interiors crafted across both modular and manual carpentry segments using BWP ply, Burma teak, and intricate custom CNC designs.",
   },
   {
     icon: Clock,
+    image: "/images/about-studio.jpg",
+    alt: "Architectural floor plans and curated material samples for transparent execution",
     title: "Transparency & On-Time Delivery",
     description:
       "Clear itemized quotes with complete transparency, disciplined site schedules, and punctual handover.",
   },
   {
     icon: Users,
+    image: "/images/int_bed.jpg",
+    alt: "Designer master bedroom suite with full-height wardrobe and cove lighting",
     title: "Professional Designers & 10-Yr Support",
     description:
       "Dedicated professional designers from concept to completion, backed by our 10-year craft assurance on modular and custom work.",
@@ -329,17 +347,26 @@ export default function AboutPage() {
               return (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-[#E4DDD3] bg-[#FAF8F5] p-8 transition-shadow hover:shadow-md"
+                  className="group overflow-hidden rounded-2xl border border-[#E4DDD3] bg-[#FAF8F5] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1F1D1A] text-[#C8A27A]">
-                    <Icon className="h-5 w-5" />
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#F1ECE4]">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
                   </div>
-                  <h3 className="font-serif-display mt-5 text-2xl font-medium text-[#1F1D1A]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5C554C]">
-                    {item.description}
-                  </p>
+                  <div className="relative px-7 pt-0 pb-7">
+                    <div className="-mt-6 mb-4 flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FAF8F5] bg-[#1F1D1A] text-[#C8A27A] shadow-sm">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-serif-display text-2xl font-medium text-[#1F1D1A]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#5C554C]">
+                      {item.description}
+                    </p>
+                  </div>
                 </article>
               );
             })}

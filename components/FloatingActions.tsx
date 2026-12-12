@@ -1,32 +1,76 @@
+"use client";
+
+import { Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+
 export default function FloatingActions() {
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    document.documentElement.classList.toggle("dark", nextDark);
+    try {
+      localStorage.setItem("truhome-theme", nextDark ? "dark" : "light");
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  };
+
   return (
     <>
-      {/* Sticky Phone Button - Bottom Left */}
-      <a
-        href="tel:+919666990933"
-        aria-label="Call Tru HomeSpace at 9666990933"
-        title="Call +91 96669 90933"
-        className="fixed bottom-5 left-4 z-40 flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-transform duration-200 hover:scale-110 sm:left-6 sm:h-13 sm:w-13"
-      >
-        <svg
-          viewBox="0 0 64 64"
-          className="h-full w-full rounded-full"
-          aria-hidden="true"
+      {/* Bottom-Left Sticky Stack: Theme Switcher Above Phone Button */}
+      <div className="fixed bottom-5 left-4 z-40 flex flex-col items-center gap-3 sm:left-6">
+        {/* Sticky Light / Dark Theme Toggle */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+          title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
+          className={`flex h-11 w-11 items-center justify-center rounded-full border shadow-lg transition-all duration-200 hover:scale-110 focus:outline-none sm:h-12 sm:w-12 ${
+            isDark
+              ? "border-[#D2A97E] bg-[#FAF8F5] text-[#1F1D1A]"
+              : "border-[#322C26] bg-[#1F1D1A] text-[#C8A27A]"
+          }`}
         >
-          <defs>
-            <radialGradient id="phoneBlueGrad" cx="35%" cy="28%" r="72%">
-              <stop offset="0%" stopColor="#4FC3F7" />
-              <stop offset="55%" stopColor="#0288D1" />
-              <stop offset="100%" stopColor="#01579B" />
-            </radialGradient>
-          </defs>
-          <circle cx="32" cy="32" r="32" fill="url(#phoneBlueGrad)" />
-          <path
-            d="M44.2 39.8l-5.6-2.4a2.4 2.4 0 0 0-2.8.7l-2.5 3a18.2 18.2 0 0 1-8.7-8.7l3-2.5a2.4 2.4 0 0 0 .7-2.8l-2.4-5.6a2.4 2.4 0 0 0-2.8-1.4l-5.2 1.2a2.4 2.4 0 0 0-1.9 2.4c0 13.7 11.1 24.8 24.8 24.8a2.4 2.4 0 0 0 2.4-1.9l1.2-5.2a2.4 2.4 0 0 0-1.2-2.6z"
-            fill="#FFFFFF"
-          />
-        </svg>
-      </a>
+          {isDark ? (
+            <Sun className="h-5 w-5" />
+          ) : (
+            <Moon className="h-5 w-5" />
+          )}
+        </button>
+
+        {/* Sticky Phone Button */}
+        <a
+          href="tel:+919666990933"
+          aria-label="Call Tru HomeSpace at 9666990933"
+          title="Call +91 96669 90933"
+          className="flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-transform duration-200 hover:scale-110 sm:h-13 sm:w-13"
+        >
+          <svg
+            viewBox="0 0 64 64"
+            className="h-full w-full rounded-full"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="phoneBlueGrad" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stopColor="#4FC3F7" />
+                <stop offset="55%" stopColor="#0288D1" />
+                <stop offset="100%" stopColor="#01579B" />
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="32" fill="url(#phoneBlueGrad)" />
+            <path
+              d="M44.2 39.8l-5.6-2.4a2.4 2.4 0 0 0-2.8.7l-2.5 3a18.2 18.2 0 0 1-8.7-8.7l3-2.5a2.4 2.4 0 0 0 .7-2.8l-2.4-5.6a2.4 2.4 0 0 0-2.8-1.4l-5.2 1.2a2.4 2.4 0 0 0-1.9 2.4c0 13.7 11.1 24.8 24.8 24.8a2.4 2.4 0 0 0 2.4-1.9l1.2-5.2a2.4 2.4 0 0 0-1.2-2.6z"
+              fill="#FFFFFF"
+            />
+          </svg>
+        </a>
+      </div>
 
       {/* Sticky WhatsApp Button - Bottom Right */}
       <a

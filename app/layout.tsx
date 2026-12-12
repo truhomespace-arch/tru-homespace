@@ -13,13 +13,27 @@ export const metadata: Metadata = {
     "Tru HomeSpace Interior Design Studio crafts serene, bespoke living spaces with natural stone, warm timber, and timeless craftsmanship.",
 };
 
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    var saved = localStorage.getItem('truhome-theme');
+    if (saved === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col overflow-x-clip bg-[#FAF8F5] text-[#1F1D1A]">
         <Navbar />
         <main className="flex-1 overflow-x-clip">{children}</main>

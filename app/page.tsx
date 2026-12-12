@@ -55,80 +55,110 @@ const SIGNATURE_SPACES = [
 const WE_DO_POINTS = [
   {
     icon: Sparkles,
+    image: "/images/hero-living.jpg",
+    alt: "Warm Indian living room styled with harmonized home decor elements and dhurrie rug",
     title: "Element-Matched Home Decor",
     description: "We suggest home decors that match your home elements.",
   },
   {
     icon: BedDouble,
+    image: "/images/hero-bedroom.jpg",
+    alt: "Customised upholstered bed sized perfectly for a contemporary master suite",
     title: "Customised Bed Sizes",
     description: "We make beds in customised sizes to fit in your room.",
   },
   {
     icon: LayoutGrid,
+    image: "/images/int_hom1.jpg",
+    alt: "Thoughtful open-plan space planning connecting living, dining, and kitchen zones",
     title: "Thoughtful Space Planning",
     description: "We do smart space planning for effortless flow and utility.",
   },
   {
     icon: Compass,
+    image: "/images/int_des2.jpg",
+    alt: "Vastu-aligned interior spatial layout with sunlit archways",
     title: "Vastu-Aligned Layouts",
     description: "We follow Vastu rules across rooms, entries, and zoning.",
   },
   {
     icon: Wand2,
+    image: "/images/why-theme-bedroom.jpg",
+    alt: "Theme-based children's and study bedroom with custom storage and sports accents",
     title: "Theme-Based Interiors",
     description:
       "Children's bedroom, sports, car-based, study-based, modern, traditional, or mixed themes.",
   },
   {
     icon: PlugZap,
+    image: "/images/int_Des3.jpg",
+    alt: "Layered ambient, pendant, and under-cabinet lighting with planned electrical points",
     title: "Planned Electrical Points",
     description: "We suggest electrical points as per your home design.",
   },
   {
     icon: Ruler,
+    image: "/images/hero-kitchen.jpg",
+    alt: "Ergonomic modular kitchen platform sized accurately to client height",
     title: "Client-Height Ergonomics",
     description:
       "We prefer measurements based on the client's height (e.g., kitchen platform height).",
   },
   {
     icon: Sun,
+    image: "/images/why-pooja-unit.jpg",
+    alt: "Standard Pooja unit structure crafted in Burma teak and backlit marble",
     title: "Sacred Pooja Units",
     description:
       "We follow standard structures for Pooja units that bring positive energy into the home.",
   },
   {
     icon: ShieldCheck,
+    image: "/images/about-client-discussion.jpg",
+    alt: "Transparent client discussions reviewing floor plans, 3D visuals, and samples",
     title: "Complete Transparency",
     description: "We maintain clear transparency in materials, scope, and pricing.",
   },
   {
     icon: CheckCircle2,
+    image: "/images/about-measurements.jpg",
+    alt: "Precise on-site laser and tape measurements before execution",
     title: "Precise Execution",
     description: "Accurate detailing and disciplined on-site craftsmanship.",
   },
   {
     icon: UserCheck,
+    image: "/images/about-studio.jpg",
+    alt: "Professional interior designer moodboard with timber, marble, brass, and blueprints",
     title: "Professional Designers",
     description: "A professional designer will design your home interiors.",
   },
   {
     icon: Palette,
+    image: "/images/about-colour-selection.jpg",
+    alt: "Curated colour combinations using paint shade fan decks, veneers, and handloom swatches",
     title: "Curated Colour Palettes",
     description: "We choose perfect colour combinations for every space.",
   },
   {
     icon: Clock,
+    image: "/images/hero-dining.jpg",
+    alt: "Handover-ready dining and entertaining space delivered on schedule",
     title: "On-Time Delivery",
     description: "Committed project timelines with dependable handover.",
   },
   {
     icon: Layers,
+    image: "/images/int_des4.jpg",
+    alt: "Interiors crafted across both modular cabinetry and manual custom carpentry",
     title: "Modular & Manual Craft",
     description:
       "We do home interiors in both segments—modular as well as manual.",
   },
   {
     icon: Grid,
+    image: "/images/why-cnc-craft.jpg",
+    alt: "Custom geometric CNC-cut teakwood jali partition and wall craftsmanship",
     title: "Custom CNC Designs",
     description: "Intricate CNC designs for jali partitions, doors, and walls.",
   },
@@ -290,26 +320,31 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {WE_DO_POINTS.map((item) => {
               const Icon = item.icon;
               return (
                 <article
                   key={item.title}
-                  className="group relative overflow-hidden rounded-2xl border border-[#E4DDD3] bg-[#FAF8F5] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8C6239]/55 hover:shadow-lg"
+                  className="group overflow-hidden rounded-2xl border border-[#E4DDD3] bg-[#FAF8F5] transition-all duration-300 hover:-translate-y-1 hover:border-[#8C6239]/55 hover:shadow-lg"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F1ECE4] text-[#8C6239] transition-colors duration-300 group-hover:bg-[#1F1D1A] group-hover:text-[#C8A27A]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#F1ECE4]">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="relative px-6 pt-0 pb-6">
+                    <div className="-mt-6 mb-3.5 flex h-11 w-11 items-center justify-center rounded-full border-4 border-[#FAF8F5] bg-[#1F1D1A] text-[#C8A27A] shadow-sm transition-colors duration-300 group-hover:bg-[#8C6239] group-hover:text-[#FAF8F5]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="font-serif-display text-xl font-medium text-[#1F1D1A]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#5C554C]">
-                        {item.description}
-                      </p>
-                    </div>
+                    <h3 className="font-serif-display text-xl font-medium text-[#1F1D1A]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#5C554C]">
+                      {item.description}
+                    </p>
                   </div>
                 </article>
               );
